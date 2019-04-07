@@ -41,11 +41,48 @@ Rooms are part of the location definition.
 * `coord <x> <y>`: This indicates the coordinates of this room in the 2D array (meaning it starts at (0,0)). Every room MUST define its coordinates.
 * `start`: Present if this is the room that the player will start in. If multiple rooms are listed as the starting location, then only the last room will be counted.
 * `exit`: Present if this is a room that the player can exit from. 
-* `(npc || event || item) <name>`: Adds an NPC, event, or item to this room. The name given must be the exact name of the NPC, event, or item.
-* `travel <direction>`: Overrides the room map's understanding of where the player can travel from. 
+* `(npc || event || item) <name>`: Adds an NPC, event, or item to this room. The name given must be the exact name of the NPC, event, or item. To add multiple NPCs, events, or items, simply add more lines. e.g.
+```
+room
+	npc Jaguar
+	npc Monkey
+```
+* `travel <direction>`: Overrides the room map's understanding of where the player can travel from. Direction can be north, south, east, or west, and multiple travel directions can be specified.
 
-## NPCs (WIP)
+## NPCs
+
+```
+npc <name>
+	type <npc subclass>
+	health <health>
+	attack <low> <high>
+	loot <item name> <weight>
+	inventory <item>
+	part <name>
+	weakness <name>
+```
+
+* `npc <name>`: The name of this NPC, and the indicator that an NPC is being created.
+* `type <npc subclass>`: The subclass of this NPC, either Vendor or Enemy.
+* `health <health>`: How much damage this NPC can take before it dies.
+* `attack <low> <high>`: The attack modifier of this NPC. A random number is picked between these two values, and is then multiplied by the NPC's level to determine its attack damage.
+* `loot <item name> <weight> <size>`: An item that can possibly drop when this NPC dies. The weight is a number from 0 to 100 representing the chance for this item to drop. The size is the maximum number of items that can be dropped. For any size greater than one, the weight is rolled individually for each chance to drop. For example, `loot "monkey paw" 50 4` would roll a random number generator 4 times with a 50% chance of each one being a success to drop a monkey paw.
+
+### Vendor specific
+* `inventory <item> <weight> <size>`: An item that can be found in this Vendor's inventory for sale, following the same mechanics as `loot`.
+
+### Enemy specific 
+* `part <name>`: A body part of this enemy that can be attacked.
+* `weakness <name>`: The body part of this enemy that does increased damage.
 
 ## Items (WIP)
 
+```
+item <name>
+```
+
 ## Events (WIP)
+
+```
+event <name>
+```
