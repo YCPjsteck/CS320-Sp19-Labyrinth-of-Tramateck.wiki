@@ -81,7 +81,7 @@ room
 ## Items
 
 ```
-<item type> <name>\
+<item type> <name>
 	rarity <rarity>
 	weight <weight>
 	worth <worth>
