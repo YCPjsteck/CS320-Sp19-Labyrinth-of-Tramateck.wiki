@@ -57,8 +57,8 @@ room
 <npc type> <name>
 	health <health>
 	attack <low> <high>
-	loot <item name> <weight>
-	inventory <item>
+	loot <chance> <size> <item name>
+	inventory <chance> <size> <item name>
 	part <name>
 	weakness <name>
 	short <description>
@@ -68,11 +68,11 @@ room
 * `<npc type> <name>`: The subclass and name of this NPC, and the indicator that an NPC is being created.
 * `health <health>`: How much damage this NPC can take before it dies.
 * `attack <low> <high>`: The attack modifier of this NPC. A random number is picked between these two values, and is then multiplied by the NPC's level to determine its attack damage.
-* `loot <item name> <weight> <size>`: An item that can possibly drop when this NPC dies. The weight is a number from 0 to 100 representing the chance for this item to drop. The size is the maximum number of items that can be dropped. For any size greater than one, the weight is rolled individually for each chance to drop. For example, `loot "monkey paw" 50 4` would roll a random number generator 4 times with a 50% chance of each one being a success to drop a monkey paw.
+* `loot <chance> <size> <item name>`: An item that can possibly drop when this NPC dies. The chance is a number from 0 to 100 representing the chance for this item to drop. The size is the maximum number of items that can be dropped. For any size greater than one, the weight is rolled individually for each chance to drop. For example, `loot 50 4 "monkey paw"` would roll a random number generator 4 times with a 50% chance of each one being a success to drop a monkey paw.
 * `(short || long) <description>`: The short or long description of this room. (WIP)
 
 ### Vendor specific
-* `inventory <item> <weight> <size>`: An item that can be found in this Vendor's inventory for sale, following the same mechanics as `loot`.
+* `inventory <weight> <size> <item name>`: An item that can be found in this Vendor's inventory for sale, following the same mechanics as `loot`.
 
 ### Enemy specific 
 * `part <name>`: A body part of this enemy that can be attacked.
