@@ -57,8 +57,8 @@ room
 <npc type> <name>
 	health <health>
 	attack <low> <high>
-	loot <chance> <size> <item name>
-	inventory <chance> <size> <item name>
+	loot <chance> <size> | <item name>
+	inventory <chance> <size> | <item name>
 	part <name>
 	weakness <name>
 	short <description>
