@@ -13,7 +13,7 @@ location <name>
 
 * `location <name>`: The keyword `location` indicates to the Library that it is now creating a new location. Any words that follow `location` will be that location's name. You must leave an empty line at the end of a location's definition in order for the Library class to recognize that it is done creating the location.
 * `level <min> <max>`: This indicates the min and max level of the NPCs that can spawn inside this location. The location will randomly assign a level to its NPCs that is between these two numbers, inclusive.
-* `type <location type>`: When viewing the world map, this will give the player more information about the location. Location types may include "Dangerous" or "Town" to indicate to the player that this location includes combat or vendors respectively.
+* `type <location type>`: When viewing the world map, this will give the player more information about the location. Location types may include "Dangerous" or "Town" to indicate to the player that this location includes combat or vendors respectively. The location type must be within the LocationType enumeration.
 * `map <x> <y>`: This indicates to the Library class that it is now creating a 2D array that will act as the room map for this location. The x length (width) and y length (height) of the map must be listed so that the Library class can create a properly sized 2D array and read the proper number of lines.
 * `<map>`: Is a representation of the 2D array that the Library class will read after seeing the map keyword. The following is an example of a map. Only the `o` character is used to indicated that this is a room. All other characters are ignored.
 ```
@@ -54,7 +54,8 @@ room
 ## NPCs
 
 ```
-<npc type> <name>
+npc <name>
+	type <type>
 	health <health>
 	attack <low> <high>
 	loot <chance> <size> | <item name>
@@ -65,16 +66,13 @@ room
 	long <description>
 ```
 
-* `<npc type> <name>`: The subclass and name of this NPC, and the indicator that an NPC is being created.
+* `npc <name>`: The name of this NPC, and the indicator that an NPC is being created.
+* `type <type>`: This monster's type. The type must be within the NPCType enumeration.
 * `health <health>`: How much damage this NPC can take before it dies.
 * `attack <low> <high>`: The attack modifier of this NPC. A random number is picked between these two values, and is then multiplied by the NPC's level to determine its attack damage.
 * `loot <chance> <size> <item name>`: An item that can possibly drop when this NPC dies. The chance is a number from 0 to 100 representing the chance for this item to drop. The size is the maximum number of items that can be dropped. For any size greater than one, the weight is rolled individually for each chance to drop. For example, `loot 50 4 "monkey paw"` would roll a random number generator 4 times with a 50% chance of each one being a success to drop a monkey paw.
 * `(short || long) <description>`: The short or long description of this room. (WIP)
-
-### Vendor specific
 * `inventory <weight> <size> <item name>`: An item that can be found in this Vendor's inventory for sale, following the same mechanics as `loot`.
-
-### Enemy specific 
 * `part <name>`: A body part of this enemy that can be attacked.
 * `weakness <name>`: The body part of this enemy that does increased damage.
 
@@ -82,19 +80,28 @@ room
 
 ```
 <item type> <name>
+	type <type>
 	rarity <rarity>
 	weight <weight>
 	worth <worth>
 	short <description>
 	long <description>
+	(stat) <change>
 ```
 
-* `<item type> <name>`: The subclass and name of this item, and the indicator that an item is being created.
-* `type <type>`: The subclass of this item. 
-* `rarity <rarity>`: The rarity type of this item.
+* `<item type> <name>`: The subclass and name of this item, and the indicator that an item is being created. Item subclasses include `item`, `consumable`, and `equipment`
+* `type <type>`: The type of this item. Must be part of the ItemType enumeration.
+* `rarity <rarity>`: The rarity type of this item. Must be part of the ItemRarity enumeration.
 * `weight <weight>`: How much this item weighs.
 * `worth <worth>`: How much currency this item is worth.
-* `(short || long) <description>`: The short or long description of this room. (WIP)
+* `(short || long) <description>`: The short or long description of this item.
+* `(stat) <change>`: Used only for consumables and equipment, not basic items. See below.
+
+### Consumables only
+* `(stat)` may include: health (effects current health), score, level, currency, intellect, dexterity, and strength.
+
+### Equipment only
+* `(stat)` may include: health (effects base health), intellect, dexterity, strength, and quality (effects how good this equipment is).
 
 ## Events (WIP)
 
