@@ -58,8 +58,8 @@ npc <name>
 	type <type>
 	health <health>
 	attack <low> <high>
-	loot <chance> <size> | <item name>
-	inventory <chance> <size> | <item name>
+	loot <chance> <quantity> | <item name>
+	inventory <chance> <quantity> | <item name>
 	part <name>
 	weakness <name>
 	short <description>
@@ -70,11 +70,11 @@ npc <name>
 * `type <type>`: This monster's type. The type must be within the NPCType enumeration.
 * `health <health>`: How much damage this NPC can take before it dies.
 * `attack <low> <high>`: The attack modifier of this NPC. A random number is picked between these two values, and is then multiplied by the NPC's level to determine its attack damage.
-* `loot <chance> <size> <item name>`: An item that can possibly drop when this NPC dies. The chance is a number from 0 to 100 representing the chance for this item to drop. The size is the maximum number of items that can be dropped. For any size greater than one, the weight is rolled individually for each chance to drop. For example, `loot 50 4 "monkey paw"` would roll a random number generator 4 times with a 50% chance of each one being a success to drop a monkey paw.
-* `(short || long) <description>`: The short or long description of this room. (WIP)
-* `inventory <weight> <size> <item name>`: An item that can be found in this Vendor's inventory for sale, following the same mechanics as `loot`.
+* `loot <chance> <quantity> <item name>`: An item that can possibly drop when this NPC dies. The chance is a number from 0 to 100 representing the chance for this item to drop. The quantity is the maximum number of items that can be dropped. For any quantity greater than one, the weight is rolled individually for each chance to drop. For example, `loot 50 4 "monkey paw"` would roll a random number generator 4 times with a 50% chance of each one being a success to drop a monkey paw.
+* `inventory <chance> <quantity> <item name>`: An item that can be found in this Vendor's inventory for sale, following the same mechanics as `loot`.
 * `part <name>`: A body part of this enemy that can be attacked.
 * `weakness <name>`: The body part of this enemy that does increased damage.
+* `(short || long) <description>`: The short or long description of this room. 
 
 ## Items
 
