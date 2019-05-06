@@ -36,7 +36,6 @@ Rooms are part of the location definition.
 		npc <name>
 		event <name>
 		item <name>
-		travel <direction>
 		short <description>
 		long <description>
 ```
@@ -49,7 +48,6 @@ room
 	npc Jaguar
 	npc Monkey
 ```
-* `travel <direction>`: Overrides the room map's understanding of where the player can travel from. Direction can be north, south, east, or west, and multiple travel directions can be specified.
 
 ## NPCs
 
